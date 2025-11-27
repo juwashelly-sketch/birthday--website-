@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Birthday Website</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    background: linear-gradient(180deg, #ffdde1, #ee9ca7);
+    margin: 0;
+    padding: 20px;
+    color: #333;
+  }
+  .page {
+    display: none;
+  }
+  .active {
+    display: block;
+  }
+  h1 {
+    font-size: 2rem;
+    margin-top: 20px;
+  }
+  .collage {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+  }
+  .collage img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  }
+  button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    background: #ff4f79;
+    color: white;
+    border-radius: 12px;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  /* Floating hearts */
+  .heart {
+    position: fixed;
+    bottom: -10px;
+    color: red;
+    font-size: 20px;
+    animation: floatUp 4s linear infinite;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-800px) scale(1.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Happy Birthday Maya ❤️</h1>
+  <p>Tap next 👇</p>
+  <button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 2 MESSAGE -->
+<div class="page" id="page2">
+  <h1>Birthday Message ❤️</h1>
+  <p style="padding: 0 20px; font-size: 1.1rem; line-height: 1.6;">
+    happy birthday Maya I miss you so much hope hami next year sangai birthday celebrate garna paos ahile hami dui Jana Lai nai garo xa Maya tara ekarka Lai chai kahile naxodne hai tmlai lagxa hola xorxu vanera tara xorne socheko xaina Maya Malai regret chai garnu xaina Mero decision maa hopefully regret garna ni naparos I love you so muchhhhhh Tmle socheko vanda ni dherai ❤️❤️❤️❤️❤️😘😘😘😘😘
+  </p>
+  <button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 3 VIDEO PAGE -->
+<div class="page" id="page3">
+  <h1>Special Video ❤️</h1>
+  <video controls style="width:90%;max-width:350px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,0.3);">
+    <source src="video.mp4" type="video/mp4" />
+    Your browser does not support video playback.
+  </video>
+  <button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 4 (SKIPPED, REMOVED IMAGES) -->
+<div class="page" id="page4">
+  <h1>More Memories ❤️</h1>
+  <div class="collage">
+    <img src="https://via.placeholder.com/200" />
+    <img src="https://via.placeholder.com/200" />
+    <img src="https://via.placeholder.com/200" />
+  </div>
+  <button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 5 CAKE BLOW -->
+<div class="page" id="page5">
+  <h1>Blow the Candle 🎂</h1>
+  <div class="candle-flame" style="width: 10px; height: 15px; background: gold; border-radius: 50%; margin:auto; animation: flicker .2s infinite alternate;"></div>
+  <div style="width:120px;height:80px;background:pink;border-radius:10px;margin:10px auto;"></div>
+  <button onclick="blowCandle()">Blow Candle 🎂</button>
+</div>
+
+<script>
+let currentPage = 1;
+function nextPage() {
+  document.getElementById("page" + currentPage).classList.remove("active");
+  currentPage++;
+  document.getElementById("page" + currentPage).classList.add("active");
+}
+function blowCandle() {
+  document.querySelector('.candle-flame').style.display = 'none';
+  alert('🎉 Happy Birthday Maya! 🎉');
+}
+
+// floating hearts
+setInterval(() => {(() => {
+  let heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.innerHTML = '❤️';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (20 + Math.random()*30) + 'px';
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 4000);
+}, 300);
+</script>
+
+</body>
+</html>
